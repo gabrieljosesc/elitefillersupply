@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Elite Filler Supply
 
-## Getting Started
+E-commerce storefront for brand-name dermal fillers, built with **Next.js (App Router) + Tailwind CSS + Supabase**.
 
-First, run the development server:
+## Pages & features
+
+- **Home** — hero, bestsellers, "Why us" features, difference section, testimonial, 5% first-order promo (code `FIRST5`)
+- **Shop** (`/shop`) — all 10 products with sorting (name / price)
+- **Product pages** (`/product/[slug]`) — pricing, pack contents, benefits, duration, related products, add to cart
+- **Cart** (`/cart`) — quantity controls, coupon code `FIRST5` (5% off), order summary
+- **Checkout** (`/checkout`) — billing details + medical license field, shipping methods, order is saved to Supabase
+- **My Account** (`/account`) — Supabase email/password auth + order history
+- **FAQ** (`/faq`) — licensing, shipping, returns, payment policies
+
+The site works out of the box **without** Supabase (products load from `lib/products.ts`). Once Supabase is configured, products are read from the database and checkout orders are stored there.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Supabase setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a project at [supabase.com](https://supabase.com).
+2. Copy `.env.local.example` to `.env.local` and fill in your project URL + keys (Project Settings → API).
+3. In the Supabase **SQL Editor**, run the contents of [`supabase/schema.sql`](supabase/schema.sql) (creates `products` + `orders` tables with RLS).
+4. Seed the products: `node scripts/seed.mjs`
+5. Restart the dev server. Products now come from Supabase, checkout writes orders, and `/account` supports sign-up/sign-in (enable Email auth in Supabase → Authentication → Providers).
 
-## Learn More
+## Things to update before launch
 
-To learn more about Next.js, take a look at the following resources:
+- **Phone number** — placeholder `1-888-417-3025` lives in [`lib/site.ts`](lib/site.ts) (one place, used everywhere).
+- **Address** — also in `lib/site.ts` (currently a placeholder).
+- Product images are in `public/products/` and referenced by the catalog.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js 15 (App Router, TypeScript)
+- Tailwind CSS v4
+- Supabase (Postgres, Auth, RLS)
+- Cart state: React context + `localStorage`

@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-50: #f4f2ff;
+  --color-brand-100: #ebe7ff;
+  --color-brand-200: #d9d2fe;
+  --color-brand-300: #beadfc;
+  --color-brand-400: #9f82f8;
+  --color-brand-500: #8253f2;
+  --color-brand-600: #7132e8;
+  --color-brand-700: #6122cd;
+  --color-brand-800: #511dab;
+  --color-brand-900: #43198c;
+  --color-brand-950: #2a0e63;
+  --color-ink-900: #0e1226;
+  --color-ink-800: #1a2038;
+  --color-ink-700: #2a3352;
+  --color-mint-400: #35e0b4;
+  --color-mint-500: #14c99c;
+  --color-mint-600: #0aa981;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #f8f8fd;
+  --foreground: #0e1226;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hero-gradient {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(130, 83, 242, 0.18), transparent 60%),
+    radial-gradient(40rem 24rem at -10% 110%, rgba(20, 201, 156, 0.12), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f8f8fd 100%);
+}
+
+.card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -18px rgba(42, 14, 99, 0.28);
+}
+
+.text-gradient {
+  background: linear-gradient(92deg, #7132e8 0%, #8253f2 45%, #14c99c 110%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
